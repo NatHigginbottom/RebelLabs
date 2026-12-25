@@ -120,7 +120,9 @@ p {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	background-image: linear-gradient(180deg, var(--pink) 0%, rgba(232, 31, 99, 0.45) 100%);
+	background-image: linear-gradient(180deg, var(--pink) 0%, rgba(232, 31, 99, 0.45) 100%), url('../images/2017/10/26212120455_3b1ff3279c_o-1080x675.jpg');
+	background-size: cover;
+	background-position: center;
 	color: #fff;
 	text-align: center;
 	padding: 110px 20px;
@@ -184,14 +186,53 @@ p {
 	color: var(--teal);
 }
 
-/* --- Large image band -------------------------------------------------------- */
+/* --- Manifesto row: half image, half text ------------------------------------ */
 
-.image-band {
-	width: 100%;
-	height: 50vh;
-	min-height: 320px;
-	max-height: 600px;
-	object-fit: cover;
+.manifesto-row {
+	display: flex;
+	flex-wrap: wrap;
+	padding: 0;
+}
+
+.manifesto-image {
+	flex: 1 1 50%;
+	min-height: 500px;
+	background-size: cover;
+	background-position: center;
+}
+
+.manifesto-text {
+	flex: 1 1 50%;
+	background: #f4f4f4;
+	color: var(--dark);
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	padding: 100px 80px;
+}
+
+.manifesto-text .section-title {
+	color: var(--navy);
+	text-align: left;
+}
+
+.manifesto-text .manifesto-list {
+	margin: 0;
+}
+
+@media (max-width: 900px) {
+	.manifesto-row {
+		flex-direction: column;
+	}
+	.manifesto-image {
+		min-height: 300px;
+	}
+	.manifesto-text {
+		padding: 50px 30px;
+	}
+	.manifesto-text .section-title {
+		text-align: center;
+	}
 }
 
 @media (max-width: 767px) {
@@ -261,19 +302,22 @@ section {
 /* --- Services / icon grid ------------------------------------------------- */
 
 .icon-grid {
-	display: flex;
-	flex-wrap: wrap;
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
 	gap: 30px;
-	justify-content: center;
 	max-width: var(--max-width);
 	margin: 0 auto;
 	padding: 0 20px;
 }
 
 .icon-grid > div {
-	flex: 1 1 180px;
-	max-width: 220px;
 	text-align: center;
+}
+
+@media (max-width: 767px) {
+	.icon-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
 }
 
 .icon-grid img {
@@ -283,8 +327,15 @@ section {
 }
 
 .icon-grid h4 {
-	color: var(--navy);
+	color: #fff;
 	font-size: 18px;
+}
+
+.icon-grid p {
+	color: #cdd2da;
+	font-size: 15px;
+	line-height: 1.6;
+	margin-top: 8px;
 }
 
 /* --- Manifesto list --------------------------------------------------------- */
@@ -316,73 +367,94 @@ section {
 /* --- Projects --------------------------------------------------------------- */
 
 .project-grid {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 30px;
-	max-width: var(--max-width);
+	display: grid;
+	grid-template-columns: repeat(6, 1fr);
+	gap: 20px;
+	max-width: 1400px;
 	margin: 0 auto;
 	padding: 0 20px;
 }
 
 .project-card {
-	flex: 1 1 300px;
-	min-width: 260px;
 	background: #fff;
 	border: 1px solid #e5e5e5;
+	font-size: 13px;
 }
 
 .project-card img {
 	width: 100%;
-	height: 280px;
+	height: 150px;
 	object-fit: cover;
 }
 
 .project-card .project-body {
-	padding: 20px;
+	padding: 10px;
 }
 
 .project-card h4 {
 	color: var(--navy);
 	margin-bottom: 0.4em;
+	font-size: 14px;
 }
 
-.project-card a.visit {
-	display: inline-block;
-	margin-top: 0.5em;
-	font-family: var(--font-heading);
-	font-weight: 700;
-	font-size: 13px;
-	letter-spacing: 1px;
-	text-transform: uppercase;
-	text-decoration: none;
-	color: var(--blue);
+.project-card p {
+	font-size: 12px;
+	line-height: 1.5;
 }
 
-.project-card a.visit:hover {
-	color: var(--teal);
+@media (max-width: 900px) {
+	.project-grid {
+		grid-template-columns: repeat(3, 1fr);
+		gap: 20px;
+	}
+	.project-card {
+		font-size: 14px;
+	}
+	.project-card img {
+		height: 160px;
+	}
+	.project-card .project-body {
+		padding: 16px;
+	}
+	.project-card h4 {
+		font-size: 16px;
+	}
+	.project-card p {
+		font-size: 13px;
+	}
+}
+
+@media (max-width: 600px) {
+	.project-grid {
+		grid-template-columns: repeat(1, 1fr);
+	}
 }
 
 /* --- Testimonials ------------------------------------------------------------ */
 
-.testimonials-section {
-	background-image: url('../images/2017/10/team-clients.png');
-	background-repeat: no-repeat;
-	background-position: center top;
-	background-size: contain;
-	padding-top: 280px;
+.team-clients-heading {
+	text-align: center;
+	color: var(--navy);
+	font-size: 36px;
+	margin-bottom: 20px;
+}
+
+.team-clients-logo {
+	display: block;
+	width: 75vw;
+	margin: 0 auto;
 }
 
 @media (max-width: 767px) {
-	.testimonials-section {
-		background-size: cover;
-		padding-top: 120px;
+	.team-clients-logo {
+		width: 80%;
 	}
 }
 
 .testimonial-grid {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 30px;
+	gap: 40px;
 	max-width: var(--max-width);
 	margin: 0 auto;
 	padding: 0 20px;
@@ -391,9 +463,6 @@ section {
 .testimonial {
 	flex: 1 1 0;
 	min-width: 260px;
-	background: #fff;
-	padding: 30px;
-	border-left: 4px solid var(--teal);
 	display: flex;
 	gap: 20px;
 	align-items: flex-start;
@@ -429,14 +498,24 @@ section {
 
 /* --- Contact ------------------------------------------------------------------ */
 
+#contact {
+	padding: 30px 0;
+}
+
+#contact .section-title {
+	font-size: 22px;
+	margin-bottom: 0.6em;
+}
+
 .contact-details {
 	text-align: center;
 	max-width: 500px;
 	margin: 0 auto;
+	font-size: 14px;
 }
 
 .contact-details p {
-	margin-bottom: 0.5em;
+	margin-bottom: 0.4em;
 }
 
 .contact-details a {
