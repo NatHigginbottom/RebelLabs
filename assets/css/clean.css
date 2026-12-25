@@ -402,6 +402,38 @@ section {
 	line-height: 1.5;
 }
 
+.project-card a.visit {
+	display: inline-block;
+	margin-top: 0.5em;
+	font-family: var(--font-heading);
+	font-weight: 700;
+	font-size: 13px;
+	letter-spacing: 1px;
+	text-transform: uppercase;
+	text-decoration: none;
+	color: var(--blue);
+}
+
+.project-card a.visit:hover {
+	color: var(--teal);
+}
+
+.project-card {
+	display: flex;
+	flex-direction: column;
+}
+
+.project-card .project-body {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+}
+
+.project-card a.visit {
+	margin-top: auto;
+	padding-top: 0.75em;
+}
+
 @media (max-width: 900px) {
 	.project-grid {
 		grid-template-columns: repeat(3, 1fr);
